@@ -64,7 +64,7 @@ class Scene:
         direction_ndarray = np.array(ray_direction, dtype=np.float64)
         current_position = np.array(ray_origin, dtype=np.float64)
         for step_count in range(self.max_steps):
-            closest_object_info = self._get_closest_object(tuple(current_position))
+            closest_object_info = self._get_closest_object(current_position)
             if closest_object_info is None:
                 return None
             closest_object, distance = closest_object_info
@@ -72,8 +72,8 @@ class Scene:
                 return HitInfo(
                     scene=self,
                     hit_direction=ray_direction,
-                    world_position=tuple(current_position),
-                    normal=closest_object.sdf.get_normal(tuple(current_position)),
+                    world_position=current_position,
+                    normal=closest_object.sdf.get_normal(current_position),
                     object=closest_object,
                     steps_taken=step_count,
                 )

@@ -5,6 +5,7 @@ from TypeAliases import (
     ScreenCoordinates,
     RasterCoordinates,
     WorldDirection,
+    WorldCoordinates,
     normalize,
 )
 
@@ -13,7 +14,7 @@ from tqdm import tqdm
 
 @dataclass
 class Camera:
-    position: tuple[float, float, float]
+    position: WorldCoordinates
     direction: tuple[float, float, float]
     up: tuple[float, float, float]
     focal_length: float
@@ -57,7 +58,7 @@ class Camera:
         """
         pixel_x = int((coords[0] + 1) * 0.5 * self.width_pixels)
         pixel_y = int((coords[1] + 1) * 0.5 * self.height_pixels)
-        return pixel_x, pixel_y
+        return np.array([pixel_x, pixel_y], dtype=np.int64)
 
     def _raster_to_screen(self, coords: RasterCoordinates) -> ScreenCoordinates:
         """
@@ -72,7 +73,7 @@ class Camera:
         """
         screen_x = (coords[0] / self.width_pixels) * 2 - 1
         screen_y = (coords[1] / self.height_pixels) * 2 - 1
-        return screen_x, screen_y
+        return np.array([screen_x, screen_y], dtype=np.float64)
 
     def generate_rays(self) -> dict[tuple[int, int], list[WorldDirection]]:
         """
@@ -121,5 +122,5 @@ class Camera:
                         )
                     )
                     world_direction = normalize(R @ local_direction)
-                    rays[(pixel_x, pixel_y)].append(tuple(world_direction))
+                    rays[(pixel_x, pixel_y)].append(world_direction)
         return rays

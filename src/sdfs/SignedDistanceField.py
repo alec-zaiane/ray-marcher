@@ -10,7 +10,7 @@ class SignedDistanceField(ABC):
     Abstract base class for signed distance fields.
     """
 
-    def __init__(self, position_offset: WorldCoordinates = (0.0, 0.0, 0.0)):
+    def __init__(self, position_offset: WorldCoordinates):
         """
         Initialize the signed distance field with an optional position offset.
 
@@ -20,12 +20,7 @@ class SignedDistanceField(ABC):
         self.position_offset = position_offset
 
     def get_distance(self, position: WorldCoordinates) -> float:
-        corrected_position = (
-            position[0] - self.position_offset[0],
-            position[1] - self.position_offset[1],
-            position[2] - self.position_offset[2],
-        )
-        return self._signed_distance(corrected_position)
+        return self._signed_distance(position - self.position_offset)
 
     @abstractmethod
     def _signed_distance(self, position: WorldCoordinates) -> float:
@@ -50,14 +45,13 @@ class SignedDistanceField(ABC):
         # from https://iquilezles.org/articles/normalsSDF/
         eps = 1e-4
         f = self.get_distance
-        p = np.array(position, dtype=float)
-        dx = f(tuple(p + np.array([eps, 0.0, 0.0]))) - f(
-            tuple(p - np.array([eps, 0.0, 0.0]))
+        dx = f(position + np.array([eps, 0.0, 0.0])) - f(
+            position - np.array([eps, 0.0, 0.0])
         )
-        dy = f(tuple(p + np.array([0.0, eps, 0.0]))) - f(
-            tuple(p - np.array([0.0, eps, 0.0]))
+        dy = f(position + np.array([0.0, eps, 0.0])) - f(
+            position - np.array([0.0, eps, 0.0])
         )
-        dz = f(tuple(p + np.array([0.0, 0.0, eps]))) - f(
-            tuple(p - np.array([0.0, 0.0, eps]))
+        dz = f(position + np.array([0.0, 0.0, eps])) - f(
+            position - np.array([0.0, 0.0, eps])
         )
-        return tuple(normalize(np.array([dx, dy, dz], dtype=float)))
+        return normalize(np.array([dx, dy, dz], dtype=float))

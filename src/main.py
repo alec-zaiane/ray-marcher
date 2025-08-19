@@ -5,17 +5,19 @@ from Scene import Scene
 from functools import partial
 from materials.Material import SolidColorMaterial, PartiallyReflectiveMaterial
 
+import numpy as np
+
 
 def main():
     scene = Scene(
         camera=Camera(
-            position=(0.0, 0.0, 4.10),
+            position=np.array([0.0, 0.0, 4.10]),
             direction=(0.0, 0.0, -1.0),
             up=(0.0, 1.0, 0.0),
             focal_length=2.0,
-            width_pixels=400,
+            width_pixels=200,
             height_pixels=300,
-            rays_per_pixel=4,
+            rays_per_pixel=1,
         ),
         objects=[
             RenderableObject(

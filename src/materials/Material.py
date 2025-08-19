@@ -53,7 +53,7 @@ class PartiallyReflectiveMaterial(Material):
             hit_direction - 2 * np.dot(hit_direction, hit_normal) * hit_normal
         )
         reflection = hit.scene.trace_ray(
-            ray_origin=tuple(
+            ray_origin=(
                 np.array(hit.world_position, dtype=np.float64)
                 + hit.scene.min_distance * hit_normal
             ),

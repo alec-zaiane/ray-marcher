@@ -5,10 +5,10 @@ from typing import TypeAlias
 
 Homogeneous4x4: TypeAlias = npt.NDArray[np.float64]
 HomogeneousVector: TypeAlias = npt.NDArray[np.float64]
-ScreenCoordinates: TypeAlias = tuple[float, float]
-RasterCoordinates: TypeAlias = tuple[int, int]
-WorldCoordinates: TypeAlias = tuple[float, float, float]
-WorldDirection: TypeAlias = tuple[float, float, float]
+ScreenCoordinates: TypeAlias = npt.NDArray[np.float64]
+RasterCoordinates: TypeAlias = npt.NDArray[np.int64]
+WorldCoordinates: TypeAlias = npt.NDArray[np.float64]
+WorldDirection: TypeAlias = npt.NDArray[np.float64]
 Colour: TypeAlias = tuple[float, float, float]
 
 
