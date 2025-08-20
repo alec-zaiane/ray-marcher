@@ -16,3 +16,4 @@ class HitInfo:
     normal: WorldDirection
     object: "RenderableObject"
     steps_taken: int
+    ray_depth: int

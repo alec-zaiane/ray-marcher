@@ -93,10 +93,8 @@ class Camera:
         R = camera_transform[:3, :3]
 
         rays: dict[tuple[int, int], list[WorldDirection]] = {}
-        for pixel_x in tqdm(range(self.width_pixels), desc="Generating X rays"):
-            for pixel_y in tqdm(
-                range(self.height_pixels), desc="Generating Y rays", leave=False
-            ):
+        for pixel_x in tqdm(range(self.width_pixels), desc="Generating rays"):
+            for pixel_y in range(self.height_pixels):
                 if (pixel_x, pixel_y) not in rays:
                     rays[(pixel_x, pixel_y)] = []
                 # focal plane is at z = -focal_length_mm

@@ -26,7 +26,7 @@ class Material(ABC):
 
 class SolidColorMaterial(Material):
     """
-    Material that has a solid color.
+    Material that has a solid color, and no shading.
     """
 
     def __init__(self, colour: Colour):
@@ -58,6 +58,7 @@ class PartiallyReflectiveMaterial(Material):
                 + hit.scene.min_distance * hit_normal
             ),
             ray_direction=reflection_direction,
+            depth=hit.ray_depth + 1,
         )
         if reflection is not None:
             return tuple(

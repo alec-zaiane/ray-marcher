@@ -1,15 +1,15 @@
 from materials.Material import Material
-from sdfs.SignedDistanceField import SignedDistanceField
-from functools import partial
+import numpy.typing as npt
+import numpy as np
 
 
 class RenderableObject:
     def __init__(
         self,
         material: Material,
-        position: tuple[float, float, float],
-        sdf: partial[SignedDistanceField],
+        sdf_type: int,
+        sdf_configuration: npt.NDArray[np.float64],
     ):
         self.material = material
-        self.position = position
-        self.sdf = sdf(position_offset=position)
+        self.sdf_type = sdf_type
+        self.sdf_configuration = sdf_configuration
