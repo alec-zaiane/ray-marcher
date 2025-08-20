@@ -51,14 +51,32 @@ def main():
                     albedo_texture=SolidColorTexture((0.0, 1.0, 0.0)),
                 ),
             ),
+            RenderableObject(
+                sdf_type=SPHERE,
+                sdf_configuration=np.array([1.1, 2, 0.75, 0.75], dtype=np.float64),
+                material=PartiallyReflectiveMaterial(
+                    texture=SolidColorTexture((1.0, 0.0, 0.0)),
+                    reflectivity=0.95,
+                ),
+            ),
+            RenderableObject(
+                sdf_type=SPHERE,
+                sdf_configuration=np.array([-1.1, 2, 0.75, 0.75], dtype=np.float64),
+                material=PartiallyReflectiveMaterial(
+                    texture=SolidColorTexture((0.0, 0.0, 1.0)),
+                    reflectivity=0.95,
+                ),
+            ),
         ],
-        background_color=(0.0, 0.0, 0.0),
+        background_color=(0.2, 0.2, 0.2),
         max_steps=300,
+        max_depth=30,
         min_distance=0.01,
         max_distance=10,
     )
 
     image = scene.render()
+    image.save("output.png")
     image.show()
 
 

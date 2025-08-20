@@ -64,12 +64,13 @@ class PartiallyReflectiveMaterial(Material):
             ray_direction=reflection_direction,
             depth=hit.ray_depth + 1,
         )
-        if reflection is not None:
-            return tuple(
-                np.array(base_colour, dtype=np.float64) * (1 - self.reflectivity)
-                + np.array(
-                    reflection.object.material.get_color(reflection), dtype=np.float64
-                )
-                * self.reflectivity
-            )
-        return base_colour
+        reflection_colour = (
+            reflection.object.material.get_color(reflection)
+            if reflection
+            else hit.scene.background_color
+        )
+
+        return tuple(
+            np.array(base_colour, dtype=np.float64) * (1 - self.reflectivity)
+            + np.array(reflection_colour, dtype=np.float64) * self.reflectivity
+        )
