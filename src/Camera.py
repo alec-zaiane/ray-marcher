@@ -27,6 +27,10 @@ class Camera:
     # Raster space: pixels
     # screen space: [-1, 1] x, [-1, 1] y
 
+    def __post_init__(self):
+        self.direction = tuple(normalize(np.array(self.direction, dtype=float)))
+        self.up = tuple(normalize(np.array(self.up, dtype=float)))
+
     def get_homogeneous_transform(self) -> Homogeneous4x4:
         """
         Get the homogeneous transformation matrix for the camera.

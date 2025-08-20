@@ -3,6 +3,7 @@ from HitInfo import HitInfo
 
 from TypeAliases import Colour, normalize
 import numpy as np
+from materials.Textures import Texture, get_color_from_texture
 
 
 class Material(ABC):
@@ -24,16 +25,16 @@ class Material(ABC):
         pass
 
 
-class SolidColorMaterial(Material):
+class AlbedoOnlyMaterial(Material):
     """
     Material that has a solid color, and no shading.
     """
 
-    def __init__(self, colour: Colour):
-        self.colour = colour
+    def __init__(self, texture: Texture):
+        self.texture = texture
 
     def get_color(self, hit: HitInfo) -> Colour:
-        return self.colour
+        return get_color_from_texture(self.texture, hit.world_position, hit.normal)
 
 
 class PartiallyReflectiveMaterial(Material):
@@ -41,11 +42,14 @@ class PartiallyReflectiveMaterial(Material):
     Material that is partially reflective.
     """
 
-    def __init__(self, colour: Colour, reflectivity: float):
-        self.colour = colour
+    def __init__(self, texture: Texture, reflectivity: float):
+        self.texture = texture
         self.reflectivity = reflectivity
 
     def get_color(self, hit: HitInfo) -> Colour:
+        base_colour = get_color_from_texture(
+            self.texture, hit.world_position, hit.normal
+        )
         # the reflection direction is the opposite of the ray direction wrt the hit normal
         hit_direction = normalize(np.array(hit.hit_direction, dtype=np.float64))
         hit_normal = normalize(np.array(hit.normal, dtype=np.float64))
@@ -62,10 +66,10 @@ class PartiallyReflectiveMaterial(Material):
         )
         if reflection is not None:
             return tuple(
-                np.array(self.colour, dtype=np.float64) * (1 - self.reflectivity)
+                np.array(base_colour, dtype=np.float64) * (1 - self.reflectivity)
                 + np.array(
                     reflection.object.material.get_color(reflection), dtype=np.float64
                 )
                 * self.reflectivity
             )
-        return self.colour
+        return base_colour

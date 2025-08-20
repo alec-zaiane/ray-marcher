@@ -26,6 +26,7 @@ class Scene:
     max_steps: int = 100
     min_distance: float = 1e-6
     max_depth: int = 5
+    max_distance: float = 1e6
 
     def __post_init__(self):
         self.sdf_data = self._prepare_sdf_data()
@@ -55,6 +56,7 @@ class Scene:
             sdf_configurations=sdf_configurations,
             max_steps=self.max_steps,
             min_distance=self.min_distance,
+            stop_if_over_distance=self.max_distance,
         )
         return self._create_hit_info(
             hit_position_and_normal=hit_positions_and_normals[0],
@@ -155,6 +157,7 @@ class Scene:
             sdf_configurations=sdf_configurations,
             max_steps=self.max_steps,
             min_distance=self.min_distance,
+            stop_if_over_distance=self.max_distance,
         )
         print("Done in {:.2f} seconds".format(perf_counter() - start_time))
 

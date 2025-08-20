@@ -1,7 +1,8 @@
 from RenderableObject import RenderableObject
 from Camera import Camera
 from Scene import Scene
-from materials.Material import PartiallyReflectiveMaterial, SolidColorMaterial
+from materials.Material import PartiallyReflectiveMaterial
+from materials.Textures import SolidColorTexture, CheckerboardTexture
 from materials.LightShadedMaterial import Light, LightShadedMaterial
 from SignedDistanceField import SPHERE, CUBE
 import numpy as np
@@ -11,18 +12,18 @@ def main():
     ambient_light = Light(
         colour=(0.1, 0.1, 0.1),
         direction=None,
-        intensity=0.1,
+        intensity=0.5,
     )
     sun_light = Light(
         colour=(1.0, 1.0, 1.0),
         direction=np.array([0.0, 0.0, 1.0]),
-        intensity=1.0,
+        intensity=0.5,
     )
 
     scene = Scene(
         camera=Camera(
-            position=np.array([0.0, -10, 1]),
-            direction=(0, 0.99503719, -0.09950372),
+            position=np.array([0.0, -10, 4]),
+            direction=(0, 0.99503719, -0.32950372),
             up=(0.0, 0.0, -1.0),
             focal_length=4.5,
             width_pixels=int(1280),
@@ -34,7 +35,12 @@ def main():
                 sdf_type=CUBE,
                 sdf_configuration=np.array([0, 0, -100.25, 100], dtype=np.float64),
                 material=PartiallyReflectiveMaterial(
-                    colour=(1.0, 0.0, 0.0), reflectivity=0.5
+                    texture=CheckerboardTexture(
+                        colour1=(0.5, 0.5, 0.5),
+                        colour2=(0.2, 0.2, 0.2),
+                        scale=0.25,
+                    ),
+                    reflectivity=0.5,
                 ),
             ),
             RenderableObject(
@@ -42,13 +48,14 @@ def main():
                 sdf_configuration=np.array([0, 0, 0.5, 0.75], dtype=np.float64),
                 material=LightShadedMaterial(
                     lights=[ambient_light, sun_light],
-                    albedo=(0.5, 0.5, 0.5),
+                    albedo_texture=SolidColorTexture((0.0, 1.0, 0.0)),
                 ),
             ),
         ],
         background_color=(0.0, 0.0, 0.0),
-        max_steps=200,
+        max_steps=300,
         min_distance=0.01,
+        max_distance=10,
     )
 
     image = scene.render()

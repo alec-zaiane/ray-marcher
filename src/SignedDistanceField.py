@@ -25,10 +25,9 @@ def _sphere_sdf(
 def _cube_sdf(
     query_position: WorldCoordinates, configuration: npt.NDArray[np.float64]
 ) -> float:
-    # configuration: [x, y, z, size]
+    # configuration: [x, y, z, size (radius)]
     offset = configuration[:3]
     size = configuration[3]
-    half_size = size / 2.0
     d = np.abs(query_position - offset) - size
     return np.linalg.norm(np.maximum(d, 0.0)) + min(max(d[0], max(d[1], d[2])), 0.0)
 
